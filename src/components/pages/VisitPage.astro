@@ -1,0 +1,37 @@
+---
+import { siteCopy } from '../../data/site';
+import { routes, type Locale } from '../../lib/routes';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+---
+
+<main id="main-content" class="visit-page">
+  <header class="visit-page-intro">
+    <p class="eyebrow">{copy.home.area}</p>
+    <h1>{copy.visit.title}</h1>
+    <p class="visit-introduction">{copy.visit.introduction}</p>
+  </header>
+
+  <section class="visit-details" aria-label={copy.nav.visit}>
+    <div class="visit-detail-block">
+      <h2>{copy.siteName}</h2>
+      <p>{copy.visit.neighborhood}</p>
+    </div>
+    <div class="visit-detail-block">
+      <h2>{copy.visit.hoursLabel}</h2>
+      <p>{copy.visit.hours}</p>
+    </div>
+  </section>
+
+  <section class="reservation-panel" aria-labelledby="reservation">
+    <p class="eyebrow">{copy.demoNotice}</p>
+    <h2 id="reservation" tabindex="-1">{copy.visit.reservationHeading}</h2>
+    <p>{copy.visit.reservationDescription}</p>
+    <a class="text-link" href={routes[locale].menu}>
+      {copy.visit.returnToMenu}<span aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>

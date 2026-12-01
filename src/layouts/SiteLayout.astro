@@ -1,0 +1,55 @@
+---
+import { siteCopy } from '../data/site';
+import { languageAlternates, localeTags, routes, type Locale, type PageKey } from '../lib/routes';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+import diningRoom from '../assets/images/dining-room.webp';
+
+interface Props {
+  locale: Locale;
+  page?: PageKey;
+  notFound?: boolean;
+}
+
+const { locale, page = 'home', notFound = false } = Astro.props;
+const copy = siteCopy[locale];
+const metadata = notFound
+  ? { title: copy.notFound.title, description: copy.notFound.description }
+  : copy.metadata[page];
+const canonicalUrl = notFound ? undefined : new URL(routes[locale][page], Astro.site).href;
+const frenchUrl = notFound ? undefined : new URL(routes.fr[page], Astro.site).href;
+const englishUrl = notFound ? undefined : new URL(routes.en[page], Astro.site).href;
+---
+
+<!doctype html>
+<html lang={localeTags[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content={metadata.description} />
+    <meta name="theme-color" content="#F5EEE2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={copy.siteName} />
+    <meta property="og:title" content={metadata.title} />
+    <meta property="og:description" content={metadata.description} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={new URL(diningRoom.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={metadata.title} />
+    <meta name="twitter:description" content={metadata.description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {frenchUrl && <link rel="alternate" hreflang={languageAlternates.fr} href={frenchUrl} />}
+    {englishUrl && <link rel="alternate" hreflang={languageAlternates.en} href={englishUrl} />}
+    {frenchUrl && <link rel="alternate" hreflang={languageAlternates.both} href={frenchUrl} />}
+    <title>{metadata.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{copy.nav.skipToContent}</a>
+    <SiteHeader locale={locale} page={page} />
+    <slot />
+    <SiteFooter locale={locale} page={page} />
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Dependencies and generated output
+node_modules/
+.astro/
+.wrangler/
+dist/
+
+# Local configuration and credentials
+.env*
+!.env.example
+
+# Browser test output
+playwright-report/
+test-results/
+
+# OS/editor noise
+.DS_Store
+*.log

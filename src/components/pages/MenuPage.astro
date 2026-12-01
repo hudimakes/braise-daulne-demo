@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { siteCopy } from '../../data/site';
+import { dishes, wineHighlights } from '../../data/menu';
+import squashImage from '../../assets/images/wood-fired-squash.webp';
+import wineImage from '../../assets/images/wine-pour.webp';
+import { reservationRoute, type Locale } from '../../lib/routes';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale].menu;
+const orderedCategories = ['starters', 'mains', 'desserts'] as const;
+const currency = new Intl.NumberFormat(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+  style: 'currency',
+  currency: 'CAD',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+---
+
+<main id="main-content" class="menu-page">
+  <section class="menu-hero" aria-labelledby="menu-title">
+    <div class="menu-hero-copy">
+      <p class="eyebrow">{copy.season}</p>
+      <h1 id="menu-title">{copy.title}</h1>
+      <p class="price-note">{copy.priceNote}</p>
+    </div>
+    <Image
+      src={squashImage}
+      alt={siteCopy[locale].home.imageAlt.squash}
+      width={1635}
+      height={962}
+      loading="eager"
+      fetchpriority="high"
+      class="menu-hero-photo"
+    />
+  </section>
+
+  <nav class="menu-index" aria-label={locale === 'fr' ? 'Sections du menu' : 'Menu sections'}>
+    {orderedCategories.map((category) => (
+      <a href={`#${category}`}>{copy.categoryLabels[category]}</a>
+    ))}
+    <a href="#wines">{copy.wineHeading}</a>
+  </nav>
+
+  <div class="menu-categories">
+    {orderedCategories.map((category) => {
+      const categoryDishes = dishes.filter((dish) => dish.category === category);
+      return (
+        <section class="menu-category" id={category} aria-labelledby={`${category}-title`}>
+          <h2 id={`${category}-title`}>{copy.categoryLabels[category]}</h2>
+          <ul class="dish-list">
+            {categoryDishes.map((dish) => (
+              <li class="dish-item" data-dish-id={dish.id} data-price-cents={dish.priceCents}>
+                <div class="dish-heading">
+                  <h3>{dish.name[locale]}</h3>
+                  <span class="dish-price">{currency.format(dish.priceCents / 100)}</span>
+                </div>
+                <p>{dish.description[locale]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+
+  <section class="wine-panel" id="wines" aria-labelledby="menu-wine-title">
+    <div class="wine-panel-copy">
+      <h2 id="menu-wine-title">{copy.wineHeading}</h2>
+      <p>{copy.wineBody}</p>
+      <ul class="wine-list">
+        {wineHighlights.map((wine) => (
+          <li>
+            <strong>{wine.name[locale]}</strong>
+            <span aria-hidden="true"> · </span>
+            <span>{wine.note[locale]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Image
+      src={wineImage}
+      alt={siteCopy[locale].home.imageAlt.wine}
+      width={1586}
+      height={992}
+      loading="lazy"
+      class="wine-panel-photo"
+    />
+  </section>
+
+  <section class="menu-reserve" aria-label={locale === 'fr' ? 'Réservation' : 'Reservations'}>
+    <h2>{copy.reserveAction}</h2>
+    <a class="button button-primary" href={reservationRoute(locale)}>{siteCopy[locale].nav.reserve}</a>
+  </section>
+</main>

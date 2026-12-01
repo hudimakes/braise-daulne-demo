@@ -1,0 +1,26 @@
+---
+import { siteCopy } from '../data/site';
+import { routes, type Locale, type PageKey } from '../lib/routes';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const copy = siteCopy[locale];
+const otherLocale = locale === 'fr' ? 'en' : 'fr';
+---
+
+<footer class="site-footer">
+  <a class="wordmark footer-wordmark" href={routes[locale].home} aria-label={copy.siteName}>
+    <span>Braise</span>{' '}<span class="wordmark-italic">d’Aulne</span>
+  </a>
+  <nav class="footer-nav" aria-label={locale === 'fr' ? 'Navigation de pied de page' : 'Footer navigation'}>
+    <a href={routes[locale].menu}>{copy.nav.menu}</a>
+    <a href={routes[locale].visit}>{copy.nav.visit}</a>
+    <a href={routes[otherLocale][page]} lang={otherLocale}>{copy.nav.languageSwitch}</a>
+  </nav>
+  <p class="footer-note">{copy.demoNotice}</p>
+  <p class="footer-location">{copy.home.area}</p>
+</footer>
