@@ -7,13 +7,13 @@ BD-05 preparation started on 1 December 2026. The [local verification record](ve
 | Check | Result |
 | --- | --- |
 | Local release input | Baseline `35f3378` passed BD-01 through BD-04. |
-| GitHub ownership | The GitHub CLI resolved to `hudimakes`. The proposed public project is `hudimakes/braise-daulne-demo`. The read-only lookup returned not found or inaccessible. |
-| Cloudflare ownership | Wrangler authenticated to the existing Hudimakes account. The proposed `braise-daulne-preview` and `braise-daulne-demo` Workers both returned not found or inaccessible in read-only checks. |
+| GitHub ownership | The public [Hudimakes demo repository](https://github.com/hudimakes/braise-daulne-demo) was seeded with `b11d6b6`. |
+| Cloudflare bootstrap | The separate preview and production Workers were created in the Hudimakes account. Only the preview placeholder has an active `workers.dev` trigger. |
 | Static packaging | Pinned Wrangler `4.169.1` read 23 files from `dist/` in dry-run mode and found zero bindings. |
 | Workflow verification | `actionlint` and Node syntax checks passed. Sixteen local fixture scenarios passed, including preview receipt creation, rejection of mismatched artifacts and disabled production, promotion, and version rollback. GitHub, Wrangler, and HTTP calls were simulated for these scenarios. |
 | Browser regression checks | All 19 Playwright checks passed against loopback Wrangler using the existing Chromium cache. Earlier attempts stopped at sandbox loopback permissions and the default empty browser cache. |
 | Independent review | The reviewer verified two corrections. Promotion requires a receipt from the preview publisher after smoke passes, and production requires an explicitly enabled, owner-approved job on `main`. The actual GitHub environment settings still require hosted verification. |
-| Hosted state | Bootstrap and first preview authorization requested. Production promotion and the rollback drill are separately authorized operations. |
+| Hosted state | Repository and Worker bootstrap are complete. The first hosted preview will use a same-repository candidate. Production promotion and the rollback drill are separately authorized operations. |
 
 ## Owner setup
 
