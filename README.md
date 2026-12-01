@@ -24,6 +24,8 @@ Open `http://127.0.0.1:4173/` for French or `http://127.0.0.1:4173/en/` for Engl
 
 ## Hosting and handover
 
+The [hosted release record](docs/releases.md) tracks BD-05 setup and release evidence.
+
 Set `SITE_URL` to the owned HTTPS production origin, then run `pnpm build`. The local `.invalid` default is for validation builds. `wrangler.jsonc` defines the Cloudflare Static Assets directory and routing. Once the Worker and release workflow are authorized, the trusted release job runs `pnpm exec wrangler deploy` against the approved build with its own scoped account credentials supplied by the platform. Confirm the actual Worker name, production hostname, review gate, and preview credential isolation before enabling that workflow.
 
 For another static host, publish the contents of `dist/` with directory indexes, trailing-slash URLs, and `404.html` served with an HTTP 404 status. Keep the demo's `noindex` policy and verify French and English entry points and booking handoffs. The reservation action reaches a local demo notice, which leaves reservation processing to a separately owned provider in a real client engagement.
